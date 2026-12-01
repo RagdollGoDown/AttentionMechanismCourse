@@ -48,6 +48,24 @@ Supabase table: `create table study_records (id bigint generated always as ident
 session_id text, participant_id text, condition text, debug boolean, received_at timestamptz, data jsonb);`
 A new backend is one function in `lib/collect/store.ts`.
 
+### Pulling the data
+Two read-only scripts read the Supabase table with the same `.env.local` keys (Node ≥ 20.6). Files land in
+`data/`, which is gitignored because it holds participant answers. `?debug` sessions are left out unless you pass `--debug`.
+
+    npm run pull                 # all rows → data/records-<time>.json, then an overview
+    npm run survey               # reflection survey → data/survey-<time>.csv, answers printed by question
+    npm run pull -- --debug      # include ?debug sessions (works for both)
+    npm run pull -- --no-save    # print only, write no file (works for both)
+
+`pull` prints record counts per kind × condition, one line per session (condition, pre/post score, survey, log,
+minutes), and the mean pre → post per condition. A session is one participant: records are matched on `session_id`.
+- Scores count auto-scored items only; open answers (`+N by hand`) are scored separately.
+- `min` is the time from the first to the last logged event, so it includes time away from the tab. It is not active time.
+
+`survey` prints the answers grouped by question, then by condition, with the first 8 characters of the
+session id (the same as in `pull`). The CSV has one row per session; `duration_s` is the time spent on the survey page.
+The question texts are copied in `scripts/pull-survey.mjs`: update them there when `SURVEY` in `content/tests.ts` changes.
+
 ## Where things live
 - `content/steps.ts`: lesson flow, chapters, all learner-facing text, Byte's gifts (`GIFTS`)
 - `content/tests.ts`: pre-/post-test items, answer keys and rubrics; `lib/assessment.ts` scores them
