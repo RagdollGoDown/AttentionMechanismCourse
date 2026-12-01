@@ -1,10 +1,8 @@
-import { checkAll, parseEntry, type Example } from '@/lib/compute';
-
 /** Pre-test (own page, before the condition is assigned) and post-test (last lesson step). */
 export type TestId = 'pre' | 'post';
 /** What an item measures. `background` items are asked, never scored. */
-export type Goal = 'background' | 'prereq' | 'LG1' | 'LG2' | 'LG3';
-export const GOALS: Goal[] = ['background', 'prereq', 'LG1', 'LG2', 'LG3'];
+export type Goal = 'background' | 'prereq' | 'LG1' | 'LG3';
+export const GOALS: Goal[] = ['background', 'prereq', 'LG1', 'LG3'];
 
 export const DONT_KNOW = "I don't know";
 
@@ -37,14 +35,7 @@ export interface MatchItem extends BaseItem {
 /** One or more numbers, each checked with a tolerance. One point per field. */
 export interface NumberItem extends BaseItem {
   kind: 'number';
-  fields: { label: string; answer: number; tol: number; /** "89 %" is read as 0.89. */ percent?: boolean }[];
-  calculator?: boolean;
-}
-
-/** LG2: the weights and the output of a 3-token example. One point per cell, output checked against the learner's own weights. */
-export interface ComputeItem extends BaseItem {
-  kind: 'compute';
-  example: Example;
+  fields: { label: string; answer: number; tol: number }[];
 }
 
 /** Open answer, scored later by hand with the rubric (one point per idea). */
@@ -55,13 +46,13 @@ export interface TextItem extends BaseItem {
   misconceptions?: string[];
 }
 
-export type Item = ChoiceItem | MatchItem | NumberItem | ComputeItem | TextItem;
+export type Item = ChoiceItem | MatchItem | NumberItem | TextItem;
 
 /** A learner's answer. Only the fields of the item's kind are used. */
 export interface Answer {
   choice?: number | null;
   picks?: (number | null)[];
-  /** Raw text of each number field; for `compute`: the 3 weights, then the 2 output numbers. */
+  /** Raw text of each number field. */
   raw?: string[];
   text?: string;
   dontKnow?: boolean;
@@ -73,18 +64,10 @@ export interface ItemResult {
   max: number;
 }
 
-const COMPUTE_CELLS = 5;
-
-function computeVerdicts(ex: Example, raw: string[]): boolean[] {
-  const none = ex.tokens.map(() => null);
-  const verdict = checkAll(ex, {
-    scores: none,
-    scaled: none,
-    exps: none,
-    weights: ex.tokens.map((_, i) => parseEntry(raw[i] ?? '', 'weights')),
-    output: [0, 1].map((d) => parseEntry(raw[ex.tokens.length + d] ?? '', 'output')),
-  });
-  return [...verdict.weights, ...verdict.output];
+/** "-2", "−2", " 1,5 " → number. Unreadable → null. */
+export function parseNumber(raw: string): number | null {
+  const s = raw.trim().replace(',', '.').replace(/\s/g, '');
+  return /^[-−]?\d*\.?\d+$/.test(s) ? Number(s.replace('−', '-')) : null;
 }
 
 export function scoreItem(item: Item, a: Answer = {}): ItemResult {
@@ -97,15 +80,11 @@ export function scoreItem(item: Item, a: Answer = {}): ItemResult {
       if (a.dontKnow) return { score: 0, max: item.fields.length };
       return {
         score: item.fields.filter((f, i) => {
-          // parseEntry accepts "%" only for weights, so percent fields are read as weights.
-          const n = parseEntry(a.raw?.[i] ?? '', f.percent ? 'weights' : 'output');
+          const n = parseNumber(a.raw?.[i] ?? '');
           return n !== null && Math.abs(n - f.answer) <= f.tol;
         }).length,
         max: item.fields.length,
       };
-    case 'compute':
-      if (a.dontKnow) return { score: 0, max: COMPUTE_CELLS };
-      return { score: computeVerdicts(item.example, a.raw ?? []).filter(Boolean).length, max: COMPUTE_CELLS };
     case 'text':
       return { score: null, max: item.rubric.length };
   }
@@ -121,8 +100,6 @@ export function isAnswered(item: Item, a: Answer = {}): boolean {
       return item.rows.every((_, i) => a.picks?.[i] !== undefined && a.picks?.[i] !== null);
     case 'number':
       return item.fields.every((_, i) => (a.raw?.[i] ?? '').trim() !== '');
-    case 'compute':
-      return Array.from({ length: COMPUTE_CELLS }, (_, i) => (a.raw?.[i] ?? '').trim() !== '').every(Boolean);
     case 'text':
       return (a.text ?? '').trim() !== '';
   }

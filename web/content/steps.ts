@@ -1,24 +1,23 @@
 import { dot, softmax, type Vec } from '@/lib/attention';
-import type { Example } from '@/lib/compute';
 import type { BottomId, TopId } from '@/lib/rules';
 import { SENTENCE_A, SENTENCE_B } from '@/content/sentences';
 
 /** Linear steps of the lesson. The lab is one step that holds five unlockable experiments. */
-export type StepId = 'welcome' | 'consent' | 'pretest' | 'hook' | 'why' | 'vectors' | 'lab' | 'formula' | 'compute' | 'explain' | 'posttest' | 'reflection';
+export type StepId = 'welcome' | 'consent' | 'pretest' | 'hook' | 'why' | 'vectors' | 'lab' | 'formula' | 'explain' | 'posttest' | 'reflection';
 export type LabId = 'contrast' | 'qk' | 'remove' | 'rule' | 'softmax';
 /** Anything the logger can stamp an event with. */
 export type MissionId = StepId | LabId;
 
 // The pre-test comes before the hook, so nothing in the lesson has taught its answers yet. Without ?condition=,
 // the condition is assigned at its end by the experimenter, from the score.
-export const STEP_ORDER: StepId[] = ['welcome', 'consent', 'pretest', 'hook', 'why', 'vectors', 'lab', 'formula', 'compute', 'explain', 'posttest', 'reflection'];
+export const STEP_ORDER: StepId[] = ['welcome', 'consent', 'pretest', 'hook', 'why', 'vectors', 'lab', 'formula', 'explain', 'posttest', 'reflection'];
 export const LAB_ORDER: LabId[] = ['contrast', 'qk', 'remove', 'rule', 'softmax'];
 
 export const CHAPTERS: { title: string; steps: StepId[] }[] = [
   { title: 'Start', steps: ['welcome', 'consent', 'pretest', 'hook', 'why'] },
   { title: 'Warm-up', steps: ['vectors'] },
   { title: 'Lab', steps: ['lab'] },
-  { title: 'Formula', steps: ['formula', 'compute', 'explain'] },
+  { title: 'Formula', steps: ['formula', 'explain'] },
   { title: 'Finish', steps: ['posttest', 'reflection'] },
 ];
 
@@ -31,7 +30,7 @@ export const LAB_TITLES: Record<LabId, string> = {
 };
 
 /** What Byte (the robot dog in the garden band) can be given. The food bowl is there from the start. */
-export type PetItem = 'bowl' | 'tent' | 'ball' | 'tree' | 'cushion' | 'flowers' | 'frisbee' | 'pool' | 'bone' | 'balloons';
+export type PetItem = 'bowl' | 'tent' | 'ball' | 'tree' | 'cushion' | 'flowers' | 'frisbee' | 'pool' | 'balloons';
 
 /**
  * One gift for Byte per finished module, in lesson order. Completion only, never correctness, so it is
@@ -46,14 +45,12 @@ export const GIFTS: { id: MissionId; title: string; item: PetItem; name: string;
   { id: 'rule', title: 'Invent the rule', item: 'flowers', name: 'tulips', fact: 'A good rule keeps every weight positive and makes them add up to 100 %.', badge: { emoji: '🦋', label: 'Tulips', word: 'Curious' } },
   { id: 'softmax', title: 'Meet softmax', item: 'frisbee', name: 'a frisbee', fact: 'softmax raises e to each score, then divides by the sum.', badge: { emoji: '🥏', label: 'Frisbee', word: 'Energetic' } },
   { id: 'formula', title: 'The formula', item: 'pool', name: 'a paddling pool', fact: 'softmax(QKᵀ/√dₖ)·V: every part has a job.', badge: { emoji: '💦', label: 'Paddling pool', word: 'Refreshed' } },
-  { id: 'compute', title: 'Compute it yourself', item: 'bone', name: 'a big bone', fact: 'You computed attention by hand, number by number.', badge: { emoji: '🦴', label: 'Big bone', word: 'Proud' } },
   { id: 'explain', title: 'Your explanation', item: 'balloons', name: 'party balloons', fact: 'You explained attention in your own words.', badge: { emoji: '🎈', label: 'Balloons', word: 'Overjoyed' } },
 ];
 
-/** What learners can do at the end (LG1–LG3), shown on the "Why" screen. */
+/** What learners can do at the end (LG1, LG3), shown on the "Why" screen. */
 export const GOALS = [
   'Predict how the weights move when a word changes.',
-  'Work out the weights for three words.',
   'Say what Q, K, V, softmax and √dₖ do.',
 ];
 
@@ -65,7 +62,7 @@ export const WELCOME = {
   body: [
     'Take the word "model". A person on a runway? A program that writes text?',
     'Language models solve this with a trick called attention.',
-    'You will play with one sentence, place bets and watch attention work. With two short tests and a few questions at the end, it takes about 50 minutes.',
+    'You will play with one sentence, place bets and watch attention work. With two short tests and a few questions at the end, it takes between 20 and 30 minutes.',
   ],
   cta: 'Start',
 };
@@ -84,7 +81,7 @@ export const CONSENT = {
     'In the AI version, your written explanations are also sent to an AI provider (Anthropic, or Groq as a backup) so it can write the feedback.',
     'Only the course team sees it. Results are reported for the whole group.',
   ],
-  voluntary: 'It takes about 50 minutes. You can say no: then you cannot take part in the study, and nothing is saved. You can also stop at any time: a run you do not finish is not used.',
+  voluntary: 'It takes between 20 and 30 minutes. You can say no: then you cannot take part in the study, and nothing is saved. You can also stop at any time: a run you do not finish is not used.',
   agree: 'I agree',
   decline: 'No thanks',
   declinedTitle: 'Thank you anyway',
@@ -292,58 +289,6 @@ export const FORMULA_TEXT = {
   mapNote: 'The dashed arrow is "model" after attention. It moved toward fashion.',
   pick: 'Pick a part of the formula.',
   remaining: (n: number) => `${n} part${n === 1 ? '' : 's'} left to explore`,
-  cta: 'Compute it yourself',
-};
-
-/** LG2. Worked example from the M3 report; the practice uses other numbers. dₖ = 2 in both. */
-export const WORKED_EXAMPLE: Example = {
-  q: [1, 2],
-  tokens: [
-    { word: 'fashion', k: [2, 1], v: [1, 0] },
-    { word: 'smiled', k: [1, 0], v: [0, 1] },
-    { word: 'the', k: [0, 1], v: [1, 1] },
-  ],
-};
-export const PRACTICE_EXAMPLE: Example = {
-  q: [2, 1],
-  tokens: [
-    { word: 'after', k: [1, 1], v: [1, 0] },
-    { word: 'training', k: [0, 2], v: [0, 1] },
-    { word: 'the', k: [2, 0], v: [1, 1] },
-  ],
-};
-
-export const COMPUTE_TEXT = {
-  kicker: 'Formula',
-  title: 'Compute it yourself',
-  intro: 'Three words, two numbers per vector, so dₖ = 2. First read one example worked out, then do one yourself.',
-  setup: 'Each word i has a key and a value. The query of "model" and the key size:',
-  workedTitle: 'Worked example',
-  practiceTitle: 'Your turn',
-  practiceIntro: 'Now the whole table is yours. Fill in every cell, then check. Round to 2 decimals and use your rounded numbers in the next column.',
-  ready: 'I read it. My turn',
-  check: 'Check',
-  showMe: 'Show me',
-  showMeAfter: 3,
-  calc: {
-    title: 'Calculator',
-    placeholder: 'e.g. exp(2.12) or 8.34 / (8.34 + 4.11 + 16.92)',
-    run: '=',
-    error: 'Cannot read that. Check the brackets.',
-  },
-  outputLabel: 'Output',
-  /** Per stage: a plain-text label (screen readers), a name and one line on how to get it. */
-  stages: {
-    scores: { head: 'score s', name: 'Scores', how: 'Dot product of the query with each key.' },
-    scaled: { head: 'scaled score z', name: 'Scale', how: 'Divide each score by √dₖ = √2 ≈ 1.41.' },
-    exps: { head: 'e to the z', name: 'Exponentiate', how: 'Raise e to each scaled score.' },
-    weights: { head: 'weight alpha', name: 'Normalise (softmax)', how: 'Divide each eᶻ by the sum of all three. The weights add up to 1.' },
-    output: { head: 'output o', name: 'Weighted sum', how: 'Add up the values, each multiplied by its weight.' },
-  },
-  right: 'Right!',
-  wrong: (n: number) => `${n} ${n === 1 ? 'cell is' : 'cells are'} off: see the amber ones. Each cell is checked with your own numbers from the column before.`,
-  revealed: 'Here are the numbers. Compare them with yours.',
-  done: 'You computed attention by hand: scores, scaling, softmax and the weighted sum.',
   cta: 'Explain it yourself',
 };
 

@@ -8,7 +8,7 @@ import type { PetItem } from '@/content/steps';
 /** Size of each gift relative to the world's base unit: bigger than the background so earned things stand out. */
 export const GIFT_SCALE: Record<PetItem | 'gift', number> = {
   // The tree stays at 1: it already reaches the top of the canvas.
-  bowl: 1, tent: 1.8, ball: 1.8, tree: 1, cushion: 1.8, flowers: 1.8, frisbee: 1.8, pool: 1.8, bone: 1.8, balloons: 1.5, gift: 1.6,
+  bowl: 1, tent: 1.8, ball: 1.8, tree: 1, cushion: 1.8, flowers: 1.8, frisbee: 1.8, pool: 1.8, balloons: 1.5, gift: 1.6,
 };
 
 /** Materials and shape helpers (Byte's model in world.ts uses them too). */
@@ -126,12 +126,6 @@ export function createModels(kit: Kit = createKit()) {
       duck.add(ball(0.09, shell('#ffd34d'), 0.1, 0.18, 0));
       duck.add(mesh(new THREE.ConeGeometry(0.04, 0.09, 8), std('#ff8a1c'), 0.2, 0.17, 0).rotateZ(-Math.PI / 2));
       duck.add(ball(0.015, std('#23262d'), 0.15, 0.21, 0.06));
-      return g; },
-    bone() { const g = new THREE.Group();   // a giant chew bone, lying on the ground
-      const b = std('#f6ead2', { roughness: 0.55 });
-      g.add(mesh(new THREE.CylinderGeometry(0.15, 0.15, 1.3, 18), b, 0, 0.24, 0).rotateZ(Math.PI / 2));
-      [-0.68, 0.68].forEach((x) => [-0.14, 0.14].forEach((z) => g.add(ball(0.24, b, x, 0.24, z))));
-      g.add(mesh(new THREE.TorusGeometry(0.16, 0.025, 6, 18), std('#e5484d'), 0.25, 0.24, 0).rotateY(Math.PI / 2));
       return g; },
     balloons() { const g = new THREE.Group(); const cols = ['#e5484d', '#3d5afe', '#ffb020', '#1fa37a', '#8250df'];
       g.add(mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.22, 12), WOOD_DK, 0, 0.11, 0));

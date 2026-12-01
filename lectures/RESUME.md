@@ -175,13 +175,13 @@ attention-mechanism lesson. Update it when a new chapter is added.
 | Trapping predictions / undoing | P2: predict the weight shift before changing a word; targets misconceptions (fixed pair weights, nearest-word attention, "scaling is cosmetic") |
 | Productive failure | P3: invent a normalization rule that fails on negative scores, which motivates `exp` |
 | Just-in-time telling | P4: formula shown only after exploration, mapped onto the playground |
-| Worked example + fading | P5: 3-token computation, then step-by-step checked practice |
+| Worked example + fading | Dropped (Dec 1): the 3-token worked example and practice were cut to bring the run to 20–30 min |
 | Self-explanation | P6 (and P2–P4): own-words explanations |
 | Feedback (formative) | **The AI affordance:** adaptive tutor feedback on explanations; control = fixed expert answer |
 | AI support (Ch. 5) | The tutor *analyzes* the explanation against a rubric and a buggy library of misconceptions (as in Andes), then *problematizes*: one gap, one question that sends the learner back to the playground. It never gives the answer, so it supports the learner's effort instead of replacing it. The last reply closes the gap in words, never with the formula before the formula step |
 | Cognitive load | Labels on the visualization (split attention), short sentences (intrinsic load) |
 | Prerequisites / pre-test | Pre-test for dot product, softmax, embeddings; balance groups |
-| Backward design | Post-test items per LG (LG1 explain, LG2 compute, LG3 predict) |
+| Backward design | Post-test items per LG (LG1 explain, LG3 predict; LG2 compute dropped with the compute step, Dec 1) |
 | Rewards & shaping (Ch. 4), safety and warmth (Ch. 6) | Byte's garden: one gift per finished module, cheers on effort only, never on correctness; the tutor names what is right first. Same in both conditions |
 | Experimental design (Ch. 7) | IV: feedback (adaptive AI tutor vs fixed expert answer), between subjects. DV: post-test score and gain per LG. Controls: identical lesson, rewards, tests and timing; pre-test-balanced assignment. Covariate: pre-test. Possible interaction: prior exposure × condition. Mediator (RQ2): revisions and explanation quality |
 | Measuring processes (Ch. 7) | Logs: playground actions, predictions, explanations, tutor replies, revisions, time per phase |

@@ -4,7 +4,7 @@ import './globals.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
 const body = Atkinson_Hyperlegible_Next({ subsets: ['latin'], variable: '--font-atkinson', display: 'swap' });
-/** Math notation only (the compute step): a serif with true italics, like a textbook. */
+/** Math notation only (the rule builder): a serif with true italics, like a textbook. */
 const math = STIX_Two_Text({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-stix', display: 'swap' });
 
 export const metadata: Metadata = {
