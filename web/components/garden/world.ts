@@ -32,7 +32,7 @@ const SPEED = 80;              // px per second
 const SPOTS: Record<PetItem, [number, number]> = {
   // Depths keep every gift wholly in front of the fence (z = -92), however big it is.
   tent: [0.14, 14], balloons: [0.27, -40], flowers: [0.36, 18], pool: [0.45, -10], frisbee: [0.535, 40],
-  ball: [0.6, 34], bone: [0.68, 26], bowl: [0.76, 18], cushion: [0.87, -8], tree: [1, -40],
+  ball: [0.6, 34], bowl: [0.76, 18], cushion: [0.87, -8], tree: [1, -40],
 };
 
 type Step =
@@ -233,7 +233,6 @@ export function createWorld(canvas: HTMLCanvasElement, fx: HTMLElement, hooks: {
       case 'cushion': return [{ walk: () => [g().x, g().z] }, { pose: 'sleep', dur: 5, face: () => 0, text: 'z z z' }];
       case 'flowers': return [{ walk: () => [g().x + side() * 1.25 * unit('flowers'), g().z + 8] }, { pose: 'sniff', dur: 2.6, face: () => -side() * 1.3, text: '✿' }];
       case 'pool': return [{ walk: () => [g().x + side() * 1.3 * unit('pool'), g().z + 10] }, { pose: 'eat', dur: 2.2, face: () => -side() * 1.3, text: 'slurp' }];
-      case 'bone': return [{ walk: () => [g().x + side() * 1.2 * unit('bone'), g().z + 6] }, { pose: 'eat', dur: 2.5, face: () => -side() * 1.3, text: 'chomp chomp' }];
       case 'balloons': return [{ walk: () => [g().x + 1.1 * unit('balloons'), g().z + 50] }, { pose: 'happy', dur: 2, face: () => 0, text: 'party!' }];
     }
   }
@@ -329,15 +328,6 @@ export function createWorld(canvas: HTMLCanvasElement, fx: HTMLElement, hooks: {
           { act: () => splash(g().x, 0.3 * u, g().z) }, { pose: 'happy', dur: 1, face: () => 0 },
           { act: () => { dog.x = edge(); } }, hop(() => 0, () => g().z + 8),
           { act: () => { say('brrr!', 1.2); splash(dog.x, 2 * S, dog.z); } }, shake, { act: () => { D.rig.rotation.z = 0; } }];
-      }
-      case 'bone': {   // carries it around proudly, then lies down and chews it
-        const bone = thing('bone'); let x0 = 0, dir = 1;
-        const hold = () => { bone.position.set(dog.x, (D.rig.position.y + 2.2) * S, dog.z + 1.35 * S); bone.rotation.y = 0; };
-        return [{ walk: () => [g().x, g().z + 1.2 * S] }, { pose: 'sniff', dur: 0.8, face: () => Math.PI, text: '!' },
-          { act: () => { x0 = dog.x; dir = x0 > 0 ? -1 : 1; say('mine!', 1.5); } },
-          timed(2.8, (k, dt) => { runTo(x0 + dir * 170 * Math.sin(k * Math.PI), dt); hold(); }),
-          { act: () => { bone.position.set(dog.x, 0, dog.z + 1.5 * S); dog.want = 0; } },
-          { pose: 'eat', dur: 2.6, face: () => 0, text: 'chomp chomp' }];
       }
       case 'balloons': {   // holds the strings and bounces, half floating, then lets them go home
         const bl = thing('balloons'); let home: THREE.Vector3 | null = null;

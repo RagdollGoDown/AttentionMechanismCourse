@@ -1,12 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Calculator } from '@/components/Calculator';
 import { useLogger } from '@/components/LoggerProvider';
 import { buttonClass, secondaryButtonClass, selectedClass } from '@/components/ui';
-import { TEST_TEXT as T, vecText } from '@/content/tests';
+import { TEST_TEXT as T } from '@/content/tests';
 import {
-  buildSubmission, isAnswered, type Answer, type ChoiceItem, type ComputeItem, type Item, type MatchItem,
+  buildSubmission, isAnswered, type Answer, type ChoiceItem, type Item, type MatchItem,
   type NumberItem, type Submission, type TestId, type TextItem,
 } from '@/lib/assessment';
 
@@ -95,55 +94,6 @@ function NumberFields({ item, a, change, onBlur }: { item: NumberItem; a: Answer
           </label>
         ))}
       </div>
-      <DontKnow checked={!!a.dontKnow} onChange={(v) => change({ dontKnow: v }, true)} />
-    </div>
-  );
-}
-
-/** LG2: the weights of the three words and the output, with the keys and values in a table. */
-function ComputeFields({ item, a, change, onBlur }: { item: ComputeItem; a: Answer; change: Change; onBlur: () => void }) {
-  const ex = item.example;
-  const size = ex.tokens.length + 2;
-  const input = (i: number, label: string) => (
-    <input
-      inputMode="decimal"
-      autoComplete="off"
-      aria-label={label}
-      disabled={a.dontKnow}
-      value={rawAt(a, i)}
-      onChange={(e) => change(withRaw(a, i, e.target.value, size))}
-      onBlur={onBlur}
-      className={`${inputClass} w-20 text-center`}
-    />
-  );
-  return (
-    <div className="space-y-3">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[20rem] border-separate border-spacing-y-1 text-center text-sm">
-          <thead>
-            <tr className="text-xs text-muted">
-              <th className="text-left font-semibold">{T.word}</th>
-              <th className="font-semibold">{T.key}</th>
-              <th className="font-semibold">{T.value}</th>
-              <th className="font-display text-sm font-bold text-ink">{T.weight}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ex.tokens.map((t, i) => (
-              <tr key={t.word} className="bg-page">
-                <td className="rounded-l-lg py-1.5 pl-2 text-left"><span className="tile px-2 py-0.5">{t.word}</span></td>
-                <td className="font-mono">{vecText(t.k)}</td>
-                <td className="font-mono">{vecText(t.v)}</td>
-                <td className="rounded-r-lg py-1.5">{input(i, `${T.weight} of ${t.word}`)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="flex flex-wrap items-center gap-2 font-mono">
-        <span className="font-sans text-sm font-semibold">{T.output} =</span>
-        [{input(ex.tokens.length, `${T.output}, first number`)}, {input(ex.tokens.length + 1, `${T.output}, second number`)}]
-      </p>
       <DontKnow checked={!!a.dontKnow} onChange={(v) => change({ dontKnow: v }, true)} />
     </div>
   );
@@ -239,11 +189,7 @@ export function TestForm({ test, items, submitLabel, onSubmit }: {
             {item.kind === 'choice' && <Choice item={item} name={`${test}-${item.id}`} a={a} change={ch} />}
             {item.kind === 'match' && <Match item={item} a={a} change={ch} />}
             {item.kind === 'number' && <NumberFields item={item} a={a} change={ch} onBlur={blur} />}
-            {item.kind === 'compute' && <ComputeFields item={item} a={a} change={ch} onBlur={blur} />}
             {item.kind === 'text' && <Text item={item} a={a} change={ch} onBlur={blur} />}
-            {(item.kind === 'compute' || (item.kind === 'number' && item.calculator)) && (
-              <Calculator placeholder={T.calcPlaceholder} context={{ test, item: item.id }} />
-            )}
           </ItemCard>
         );
       })}

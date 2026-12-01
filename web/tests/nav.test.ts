@@ -12,11 +12,6 @@ describe('canGoBack', () => {
     expect(STEP_ORDER[at('formula') - 1]).toBe('lab');
   });
 
-  it('goes back from the compute step to the formula, to look at it again', () => {
-    expect(canGoBack(at('compute'))).toBe(true);
-    expect(STEP_ORDER[at('compute') - 1]).toBe('formula');
-  });
-
   it('has no Back at the start', () => {
     expect(canGoBack(at('welcome'))).toBe(false);
     expect(canGoBack(at('hook'))).toBe(false);

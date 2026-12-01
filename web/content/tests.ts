@@ -1,6 +1,5 @@
-import { dot, project, softmax, type Mat, type Vec } from '@/lib/attention';
-import { DONT_KNOW, type ChoiceItem, type ComputeItem, type Item, type MatchItem, type NumberItem, type TextItem } from '@/lib/assessment';
-import type { Example } from '@/lib/compute';
+import { dot, project, type Mat, type Vec } from '@/lib/attention';
+import { DONT_KNOW, type ChoiceItem, type Item, type MatchItem, type NumberItem, type TextItem } from '@/lib/assessment';
 
 /**
  * Pre-test and post-test (M3 §5.3, backward design).
@@ -132,44 +131,6 @@ const QKV_MATCH: MatchItem = {
   ],
 };
 
-// ---------- LG2: compute ----------
-
-/** Pre-test: one weight over two words. Scores 3 and 0 keep the scaled, unscaled and plain-ratio answers apart. */
-export const PRE_WEIGHT = { q: [1, 0] as Vec, keys: [[3, 1], [0, 2]] as Vec[] };
-export const preWeightAnswer = () => softmax(PRE_WEIGHT.keys.map((k) => dot(PRE_WEIGHT.q, k) / Math.SQRT2))[0];
-const PRE_LG2: NumberItem = {
-  id: 'pre-weight',
-  twin: 'lg2-weights',
-  goal: 'LG2',
-  kind: 'number',
-  prompt:
-    `A word has the query q = ${vecText(PRE_WEIGHT.q)}. Two other words have the keys k₁ = ${vecText(PRE_WEIGHT.keys[0])} ` +
-    `and k₂ = ${vecText(PRE_WEIGHT.keys[1])}, so dₖ = 2. With scaled dot-product attention, what weight does the word give ` +
-    'to word 1? Give a number between 0 and 1.',
-  fields: [{ label: 'Weight on word 1', answer: preWeightAnswer(), tol: 0.02, percent: true }],
-  calculator: true,
-};
-
-/** Post-test: new numbers, different from the worked example and the practice in the lesson. */
-export const POST_EXAMPLE: Example = {
-  q: [0, 2],
-  tokens: [
-    { word: 'river', k: [1, 1], v: [1, 0] },
-    { word: 'the', k: [2, 0], v: [0, 1] },
-    { word: 'muddy', k: [1, 2], v: [1, 1] },
-  ],
-};
-const POST_COMPUTE: ComputeItem = {
-  id: 'post-compute',
-  twin: 'lg2-weights',
-  goal: 'LG2',
-  kind: 'compute',
-  prompt:
-    `The word "bank" has the query q = ${vecText(POST_EXAMPLE.q)}. Compute its attention over the three words below ` +
-    '(dₖ = 2). Give the three weights and the output vector. Round each step to 2 decimals.',
-  example: POST_EXAMPLE,
-};
-
 // ---------- LG3: predict weight shifts ----------
 
 /** Removing a word frees its share: the other word's weight goes up. Percentages before the removal. */
@@ -274,11 +235,11 @@ const POST_SCALE: TextItem = {
 
 // ---------- The two tests ----------
 
-/** About 6 minutes. Auto-scored only, so the experimenter can read the score at once and assign the condition. */
-export const PRETEST_ITEMS: Item[] = [BG_ATTENTION, BG_ML, PRE_DOT, PRE_MATMUL, PRE_PROB, PRE_EMBEDDING, PRE_SOFTMAX, QKV_MATCH, PRE_LG2, PRE_LG3];
+/** About 5 minutes. Auto-scored only, so the experimenter can read the score at once and assign the condition. */
+export const PRETEST_ITEMS: Item[] = [BG_ATTENTION, BG_ML, PRE_DOT, PRE_MATMUL, PRE_PROB, PRE_EMBEDDING, PRE_SOFTMAX, QKV_MATCH, PRE_LG3];
 
-/** About 12 minutes. In goal order, so the LG2 numbers come after the LG1 explanations. */
-export const POSTTEST_ITEMS: Item[] = [QKV_MATCH, POST_QKV_EXPLAIN, POST_SOFTMAX, POST_SCALE, POST_COMPUTE, POST_LG3_REMOVE, POST_LG3_SWAP, POST_LG3_EXPLAIN];
+/** About 6 minutes. In goal order: LG1, then LG3. */
+export const POSTTEST_ITEMS: Item[] = [QKV_MATCH, POST_QKV_EXPLAIN, POST_SOFTMAX, POST_SCALE, POST_LG3_REMOVE, POST_LG3_SWAP, POST_LG3_EXPLAIN];
 
 export const TEST_TEXT = {
   pre: {
@@ -286,7 +247,7 @@ export const TEST_TEXT = {
     body: [
       'It shows what you already know, so we can see what you learn. It does not count for anything.',
       "Please don't look anything up. If you don't know, say so: that helps us too.",
-      'It takes about 6 minutes.',
+      'It takes about 5 minutes.',
       "Please don't refresh or close this page: your progress would be lost.",
     ],
     start: 'Start the quiz',
@@ -302,8 +263,8 @@ export const TEST_TEXT = {
     title: 'Final quiz',
     body: [
       'Show what you learned. There are no hints and no feedback here.',
-      "Use the calculator if you need it, but please don't look anything up.",
-      'It takes about 12 minutes.',
+      "Please don't look anything up.",
+      'It takes about 6 minutes.',
     ],
     submit: 'Submit',
   },
@@ -312,13 +273,6 @@ export const TEST_TEXT = {
   pick: 'Pick one',
   textPlaceholder: 'Your answer',
   numberPlaceholder: 'Number',
-  word: 'word',
-  key: 'key k',
-  value: 'value v',
-  weight: 'weight',
-  output: 'output',
-  /** The lesson's calculator placeholder shows the softmax steps; this one gives nothing away. */
-  calcPlaceholder: 'e.g. 2 × (3 + 4) ÷ 5',
   unanswered: (n: number) => `${n} ${n === 1 ? 'question has' : 'questions have'} no answer yet.`,
   submitAnyway: 'Submit anyway',
   review: 'Go back to them',
@@ -336,7 +290,7 @@ export const TEST_TEXT = {
 export const SURVEY = {
   kicker: 'Finish',
   title: 'A few questions about the lesson',
-  body: ['There are no right answers. Short answers are fine.', 'It takes about 4 minutes.'],
+  body: ['There are no right answers. Short answers are fine.', 'It takes about 3 minutes.'],
   open: [
     { id: 'helped', text: 'Think of a moment when something clicked. What was it?' },
     { id: 'stuck', text: 'Was there a moment you got stuck? What did you do then?' },

@@ -5,13 +5,13 @@ from `lib/attention.ts` and checked by `web/tests/content-tests.test.ts`.
 
 ## Why two tests
 
-- **Pre-test** (lesson step 2, between the welcome and the hook, ~6 min): a *prerequisite test* in the sense of
+- **Pre-test** (lesson step 2, between the welcome and the hook, ~5 min): a *prerequisite test* in the sense of
   mastery learning (dot product, matrix product, probability distribution, embedding, softmax), prior exposure
   (attention, ML course), and **one short item per learning goal**. It gives (1) the score used to assign the
   condition so both groups start level, and (2) a baseline per goal, used as a covariate and for gains.
   It is scored automatically, so the experimenter can read the score right away.
-- **Post-test** (last lesson step, ~12 min, identical in both conditions): every goal on new material
-  (backward design). LG1: Q/K/V roles, why softmax, one scaling sentence. LG2: a new 3-token calculation.
+- **Post-test** (last lesson step, ~6 min, identical in both conditions): every goal on new material
+  (backward design). LG1: Q/K/V roles, why softmax, one scaling sentence.
   LG3: a new ambiguous word, *bank* (transfer). No feedback and no correct answers are shown in either test.
 
 ## Items
@@ -21,20 +21,21 @@ from `lib/attention.ts` and checked by `web/tests/content-tests.test.ts`.
 | pre | bg-attention, bg-ml | background | choice | not scored (covariates) |
 | pre | pre-dot, pre-matmul, pre-prob, pre-embedding, pre-softmax | prereq | number / choice | auto, 1 pt each |
 | pre + post | qkv-match | LG1 | match (same item in both) | auto, 1 pt per role (3) |
-| pre | pre-weight | LG2 | number, 2 words (twin `lg2-weights`) | auto, ±0.02 |
 | pre | pre-remove (*bat*) | LG3 | choice (twin `lg3-remove`) | auto |
 | post | post-qkv-explain, post-softmax, post-scale | LG1 | open text | rubric, 1 pt per idea (3 + 3 + 2) |
-| post | post-compute (*bank*, q = [0, 2]) | LG2 | 3 weights + 2 output numbers (twin `lg2-weights`) | auto, 1 pt per cell; the output is checked against the learner's own weights |
 | post | post-remove (*bank*) | LG3 | choice (twin `lg3-remove`) | auto |
 | post | post-swap, post-swap-explain (*fishing trip* → *robbery*) | LG3 | choice + open text | auto + rubric (3) |
 
-Knowledge items offer "I don't know" to cut guessing. The calculator from the lesson is available on the
-numeric items; its placeholder gives no hint about the method. The formula is **not** shown in either test,
-since knowing its steps is part of LG2.
+Knowledge items offer "I don't know" to cut guessing. The formula is **not** shown in either test.
+
+**LG2 dropped (Dec 1, 2026).** The compute step (worked 3-token example + practice) was removed to bring a run to
+20–30 min, and with it the LG2 items `pre-weight` and `post-compute` (twin `lg2-weights`). Runs recorded before
+this keep them in their stored items: leave them out when scoring, so every run is scored on the same items
+(pre-test 9 auto points, post-test 5 auto + 11 rubric points).
 
 ## Reflection survey (after the post-test)
 
-A last step, `reflection` (~4 min, `SURVEY` in `web/content/tests.ts`): the qualitative measure of the M4 plan.
+A last step, `reflection` (~3 min, `SURVEY` in `web/content/tests.ts`): the qualitative measure of the M4 plan.
 Four open questions, optional, identical in both conditions: a moment something clicked, a moment of being stuck
 and what came next, whether and why they revised their explanation (RQ2), and Byte (did he make them want to keep going, get in the way, or neither).
 Sent as a `survey` record (answers, duration), then the full session log. Behaviour toward Byte is also in the log

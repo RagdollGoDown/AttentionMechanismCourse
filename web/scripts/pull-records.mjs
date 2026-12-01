@@ -50,7 +50,8 @@ const pct = (score, max) => (max ? `${Math.round((100 * score) / max)}%` : '');
 function testCell(s, which) {
   const t = s.records.filter((r) => r.kind === 'test' && r.data?.test === which).at(-1);
   if (!t) return '';
-  const goals = Object.values(t.data.byGoal ?? {});
+  // LG2 (the compute items) was dropped on Dec 1, 2026: leave it out so runs before and after score the same items.
+  const goals = Object.entries(t.data.byGoal ?? {}).filter(([g]) => g !== 'LG2').map(([, v]) => v);
   const score = goals.reduce((a, g) => a + g.score, 0);
   const max = goals.reduce((a, g) => a + g.max, 0);
   const pending = goals.reduce((a, g) => a + g.pending, 0);

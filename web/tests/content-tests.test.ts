@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { dot, project, softmax } from '@/lib/attention';
-import { DONT_KNOW, scoreItem, type ChoiceItem, type ComputeItem, type Item } from '@/lib/assessment';
-import { learnerPath, stagesOf, fmt } from '@/lib/compute';
-import { PRACTICE_EXAMPLE, WORKED_EXAMPLE } from '@/content/steps';
+import { dot, project } from '@/lib/attention';
+import { DONT_KNOW, type ChoiceItem, type Item } from '@/lib/assessment';
 import {
-  DOT, MATMUL, MATMUL_OPTIONS, POST_EXAMPLE, POST_REMOVE, POSTTEST_ITEMS, PRE_REMOVE, PRE_WEIGHT, PRETEST_ITEMS,
-  PROB_OPTIONS, SWAP, preWeightAnswer, vecText,
+  DOT, MATMUL, MATMUL_OPTIONS, POST_REMOVE, POSTTEST_ITEMS, PRE_REMOVE, PRETEST_ITEMS, PROB_OPTIONS, SWAP, vecText,
 } from '@/content/tests';
 
 const byId = (items: Item[], id: string) => {
@@ -37,8 +34,8 @@ describe.each([['pre', PRETEST_ITEMS], ['post', POSTTEST_ITEMS]] as const)('%s-t
     }
   });
 
-  it('covers LG1, LG2 and LG3', () => {
-    for (const g of ['LG1', 'LG2', 'LG3']) expect(items.some((i) => i.goal === g)).toBe(true);
+  it('covers LG1 and LG3', () => {
+    for (const g of ['LG1', 'LG3']) expect(items.some((i) => i.goal === g)).toBe(true);
   });
 });
 
@@ -76,47 +73,17 @@ describe('pre-test', () => {
     expect(valid.indexOf(true)).toBe((byId(PRETEST_ITEMS, 'pre-prob') as ChoiceItem).correct);
   });
 
-  it('weight item tells apart scaled attention, no scaling, and a plain ratio of scores', () => {
-    const scores = PRE_WEIGHT.keys.map((k) => dot(PRE_WEIGHT.q, k));
-    const right = preWeightAnswer();
-    const noScale = softmax(scores)[0];
-    const ratio = scores[0] / scores.reduce((a, b) => a + b, 0);
-    const tol = 0.02;
-    expect(Math.abs(right - noScale)).toBeGreaterThan(2 * tol);
-    expect(Math.abs(right - ratio)).toBeGreaterThan(2 * tol);
-    expect(right).toBeCloseTo(0.893, 3);
-  });
 });
 
 describe('post-test', () => {
-  it('has the M3 items: Q/K/V and softmax and one scaling item (LG1), a calculation (LG2), a new ambiguous word (LG3)', () => {
+  it('has the M3 items: Q/K/V and softmax and one scaling item (LG1), a new ambiguous word (LG3)', () => {
     expect(byId(POSTTEST_ITEMS, 'post-softmax').goal).toBe('LG1');
     expect(byId(POSTTEST_ITEMS, 'post-scale').goal).toBe('LG1');
-    expect(byId(POSTTEST_ITEMS, 'post-compute').kind).toBe('compute');
     expect(byId(POSTTEST_ITEMS, 'post-swap').prompt + byId(POSTTEST_ITEMS, 'post-swap').figure).not.toMatch(/\bmodel\b/);
   });
 
   it('every open answer has a rubric', () => {
     for (const i of POSTTEST_ITEMS) if (i.kind === 'text') expect(i.rubric.length).toBeGreaterThan(0);
-  });
-
-  it('the calculation uses new numbers, not the lesson\'s examples', () => {
-    for (const ex of [WORKED_EXAMPLE, PRACTICE_EXAMPLE]) expect(POST_EXAMPLE).not.toEqual(ex);
-    expect(new Set(stagesOf(POST_EXAMPLE).scores).size).toBe(3);
-  });
-
-  it('the calculation catches a forgotten √dₖ', () => {
-    const scaled = stagesOf(POST_EXAMPLE).weights;
-    const unscaled = softmax(stagesOf(POST_EXAMPLE).scores);
-    expect(Math.max(...scaled.map((w, i) => Math.abs(w - unscaled[i])))).toBeGreaterThan(0.05);
-  });
-
-  it('following the lesson\'s rounding earns full marks; the unscaled answer does not', () => {
-    const item = byId(POSTTEST_ITEMS, 'post-compute') as ComputeItem;
-    const p = learnerPath(POST_EXAMPLE);
-    expect(scoreItem(item, { raw: [...p.weights, ...p.output].map(fmt) })).toEqual({ score: 5, max: 5 });
-    const w = softmax(stagesOf(POST_EXAMPLE).scores);
-    expect(scoreItem(item, { raw: w.map(fmt).concat(['0', '0']) }).score).toBeLessThan(3);
   });
 
   it('LG3 swap: the answer is a word of sentence B, and "bank" is the ambiguous word in both', () => {
