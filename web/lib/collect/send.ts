@@ -59,5 +59,23 @@ async function sendWithSession(logger: Logger, record: CollectRecord, what: stri
   return results;
 }
 
+export function profileRecord(logger: Logger, answers: Record<string, unknown>): CollectRecord {
+  return { kind: 'profile', ...header(logger), data: answers };
+}
+
+/**
+ * The profile record alone: the session log is sent with the pre-test, and it holds the same answers
+ * (profile_submit), so a failed send loses nothing. Never throws, and nothing leaves the browser without consent.
+ */
+export async function sendProfile(logger: Logger, answers: Record<string, unknown>): Promise<SendResult> {
+  if (logger.getConsent() !== true) {
+    logger.log('data_sent', { test: 'profile', results: 'skipped: no consent' });
+    return { ok: true, stored: false, store: 'no consent' };
+  }
+  const { ok, stored, store, error } = await sendRecord(profileRecord(logger, answers));
+  logger.log('data_sent', { test: 'profile', results: [{ ok, stored, store, error }] });
+  return { ok, stored, store, error };
+}
+
 export const sendTestAndSession = (logger: Logger, submission: Submission) => sendWithSession(logger, testRecord(logger, submission), submission.test);
 export const sendSurveyAndSession = (logger: Logger, answers: Record<string, unknown>) => sendWithSession(logger, surveyRecord(logger, answers), 'survey');

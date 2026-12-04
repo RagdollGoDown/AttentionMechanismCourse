@@ -33,9 +33,10 @@ describe('canGoBack', () => {
 });
 
 describe('warnsBeforeLeaving', () => {
-  it('is off on the welcome and consent screens', () => {
+  it('is off on the welcome, consent and profile screens', () => {
     expect(warnsBeforeLeaving(at('welcome'))).toBe(false);
     expect(warnsBeforeLeaving(at('consent'))).toBe(false);
+    expect(warnsBeforeLeaving(at('profile'))).toBe(false);
   });
 
   it('is on at every step from the pre-test through the reflection survey', () => {

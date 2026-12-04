@@ -17,13 +17,13 @@ ML / Modern NLP. Two versions:
 
 Only the adaptivity of the feedback differs. Keep everything else identical across conditions.
 
-Lesson flow (v2, Sep 30): welcome → pre-test (without `?condition=`, the condition is drawn at random, 50/50,
+Lesson flow (v2, Sep 30): welcome → consent → profile (age range, studies, how they heard of the study; each with "Prefer not to say") → pre-test (without `?condition=`, the condition is drawn at random, 50/50,
 on entry) → hook ("model" alone, then in context) → why attention → words as vectors + dot product → **sentence lab** hub on one sentence,
 five experiments that unlock one by one (two contexts: a wrong pick gets one feedback reply,
 query & key, predict a removal, invent the rule from bricks, meet softmax) → formula with clickable parts, √dₖ slider
 and V output → explain the formula (AI tutor vs expert answer) → post-test → reflection survey (open questions). Tests: `docs/tests.md`.
 Reward: Byte, a robot dog in a garden band at the bottom, gets one gift per finished module (completion only,
-never correctness, identical across conditions; hidden during the welcome, consent and pre-test). He says hello once, cheers when a step opens or a gift arrives (effort only), and celebrates the end. A finished module opens a window "Open the new gift for Byte": the box unwraps, the gift (bigger than the background) drops into the garden, Byte's vertical mood gauge rises one step (Bored → Overjoyed at 8/8, never down), the window names the gift's mood badge, and Byte does that gift's use moment. No window when the garden is hidden or on a phone. Rationale: `tasks/todo.md`; design: `docs/superpowers/specs/2026-11-05-byte-gifts-design.md`.
+never correctness, identical across conditions; hidden during the welcome, consent, profile and pre-test). He says hello once, cheers when a step opens or a gift arrives (effort only), and celebrates the end. A finished module opens a window "Open the new gift for Byte": the box unwraps, the gift (bigger than the background) drops into the garden, Byte's vertical mood gauge rises one step (Bored → Overjoyed at 8/8, never down), the window names the gift's mood badge, and Byte does that gift's use moment. No window when the garden is hidden or on a phone. Rationale: `tasks/todo.md`; design: `docs/superpowers/specs/2026-11-05-byte-gifts-design.md`.
 Learning goals: LG1 explain Q/K/V, softmax, √d_k · LG3 predict weight shifts for an ambiguous word.
 LG2 (compute a 3-token example) was dropped on Dec 1, 2026 with the compute step, to bring the run to 20–30 min.
 The ids LG1/LG3 are kept so earlier records still match.

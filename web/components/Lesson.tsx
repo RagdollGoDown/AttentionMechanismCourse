@@ -11,6 +11,7 @@ import { Explain, Formula } from '@/components/steps/Formula';
 import { Hook } from '@/components/steps/Hook';
 import { End, Welcome, Why } from '@/components/steps/Intro';
 import { Consent } from '@/components/steps/Consent';
+import { Profile } from '@/components/steps/Profile';
 import { Lab } from '@/components/steps/Lab';
 import { Posttest } from '@/components/steps/Posttest';
 import { Reflection } from '@/components/steps/Reflection';
@@ -25,6 +26,7 @@ import { canGoBack, warnsBeforeLeaving } from '@/lib/nav';
 const VIEWS: Record<StepId, ComponentType<StepProps>> = {
   welcome: Welcome,
   consent: Consent,
+  profile: Profile,
   pretest: Pretest,
   hook: Hook,
   why: Why,
@@ -69,8 +71,8 @@ function MissionTracker({ id }: { id: StepId | null }) {
   return null;
 }
 
-/** Steps without the garden: the welcome, consent and pre-test screens (it comes back for the post-test, to celebrate the end). */
-const NO_GARDEN: StepId[] = ['welcome', 'consent', 'pretest'];
+/** Steps without the garden: the welcome, consent, profile and pre-test screens (it comes back for the post-test, to celebrate the end). */
+const NO_GARDEN: StepId[] = ['welcome', 'consent', 'profile', 'pretest'];
 
 function LessonInner({ initialCondition, debug }: { initialCondition: Condition | null; debug: boolean }) {
   const logger = useLogger();

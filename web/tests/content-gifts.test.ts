@@ -3,8 +3,8 @@ import { BYTE_LINES, GIFTS, LAB_ORDER, STEP_ORDER } from '@/content/steps';
 import { badgeLabel } from '@/lib/mood';
 
 describe("Byte's gifts", () => {
-  it('one gift per finished module: every lesson step but the welcome, consent, tests and survey, and every lab experiment', () => {
-    const expected = [...STEP_ORDER.filter((s) => !['welcome', 'consent', 'pretest', 'hook', 'why', 'lab', 'posttest', 'reflection'].includes(s)), ...LAB_ORDER];
+  it('one gift per finished module: every lesson step but the welcome, consent, profile, tests and survey, and every lab experiment', () => {
+    const expected = [...STEP_ORDER.filter((s) => !['welcome', 'consent', 'profile', 'pretest', 'hook', 'why', 'lab', 'posttest', 'reflection'].includes(s)), ...LAB_ORDER];
     expect(new Set(GIFTS.map((g) => g.id))).toEqual(new Set(expected));
   });
   it('items are unique, and the food bowl is not one of them (Byte has it from the start)', () => {
