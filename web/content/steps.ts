@@ -3,18 +3,18 @@ import type { BottomId, TopId } from '@/lib/rules';
 import { SENTENCE_A, SENTENCE_B } from '@/content/sentences';
 
 /** Linear steps of the lesson. The lab is one step that holds five unlockable experiments. */
-export type StepId = 'welcome' | 'consent' | 'pretest' | 'hook' | 'why' | 'vectors' | 'lab' | 'formula' | 'explain' | 'posttest' | 'reflection';
+export type StepId = 'welcome' | 'consent' | 'profile' | 'pretest' | 'hook' | 'why' | 'vectors' | 'lab' | 'formula' | 'explain' | 'posttest' | 'reflection';
 export type LabId = 'contrast' | 'qk' | 'remove' | 'rule' | 'softmax';
 /** Anything the logger can stamp an event with. */
 export type MissionId = StepId | LabId;
 
 // The pre-test comes before the hook, so nothing in the lesson has taught its answers yet. Without ?condition=,
 // the condition is assigned at its end by the experimenter, from the score.
-export const STEP_ORDER: StepId[] = ['welcome', 'consent', 'pretest', 'hook', 'why', 'vectors', 'lab', 'formula', 'explain', 'posttest', 'reflection'];
+export const STEP_ORDER: StepId[] = ['welcome', 'consent', 'profile', 'pretest', 'hook', 'why', 'vectors', 'lab', 'formula', 'explain', 'posttest', 'reflection'];
 export const LAB_ORDER: LabId[] = ['contrast', 'qk', 'remove', 'rule', 'softmax'];
 
 export const CHAPTERS: { title: string; steps: StepId[] }[] = [
-  { title: 'Start', steps: ['welcome', 'consent', 'pretest', 'hook', 'why'] },
+  { title: 'Start', steps: ['welcome', 'consent', 'profile', 'pretest', 'hook', 'why'] },
   { title: 'Warm-up', steps: ['vectors'] },
   { title: 'Lab', steps: ['lab'] },
   { title: 'Formula', steps: ['formula', 'explain'] },
@@ -74,6 +74,7 @@ export const CONSENT = {
   collected: [
     'your test answers and what you write in the lesson,',
     'your clicks, the time each part takes, and when you paste text or leave the tab,',
+    'your age range, what you study and how you heard about the study,',
     'a participant code, no name and no email.',
   ],
   shared: [
@@ -87,6 +88,33 @@ export const CONSENT = {
   declinedTitle: 'Thank you anyway',
   declinedBody: 'Without your OK we cannot use your data, so you cannot take part in the study. Nothing was saved. You can close this page.',
 } as const;
+
+/**
+ * Between consent and the pre-test, identical in both conditions: who took part, to describe the sample.
+ * Ranges, not exact values, so the answers stay anonymous. Every question has "Prefer not to say".
+ * An option listed in `withText` opens a short optional text field.
+ */
+export const PROFILE = {
+  title: 'About you',
+  intro: 'Three quick questions, so we can describe who took part.',
+  questions: [
+    { id: 'age', text: 'How old are you?', options: ['Under 20', '20–24', '25–29', '30 or older', 'Prefer not to say'] },
+    {
+      id: 'education',
+      text: 'What are you studying now? If you are not studying, what is your highest degree?',
+      options: ['Bachelor’s, in progress', 'Bachelor’s, finished', 'Master’s, in progress', 'Master’s, finished', 'PhD, in progress or finished', 'Other', 'Prefer not to say'],
+    },
+    {
+      id: 'source',
+      text: 'How did you hear about this study?',
+      options: ['From a friend or classmate', 'From a teacher or a course', 'On Reddit', 'In a group chat or on other social media', 'Other', 'Prefer not to say'],
+    },
+  ],
+  withText: 'Other',
+  otherPlaceholder: 'Tell us more (optional)',
+  cta: 'Continue',
+} as const;
+export type ProfileQuestionId = (typeof PROFILE.questions)[number]['id'];
 
 export const HOOK = {
   question: 'What does "model" mean here?',

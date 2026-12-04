@@ -4,6 +4,7 @@ import type { MissionId } from '@/content/steps';
 export type EventType =
   | 'session_start'
   | 'consent_answer'
+  | 'profile_submit'
   | 'mission_start'
   | 'mission_end'
   | 'skip'

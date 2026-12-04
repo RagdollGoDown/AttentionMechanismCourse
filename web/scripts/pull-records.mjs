@@ -68,11 +68,16 @@ function minutes(s) {
   return Math.round((b - a) / 60000);
 }
 
+// The profile answers (age range, studies, how they heard of the study). Question ids: PROFILE in content/steps.ts.
+const PROFILE_IDS = ['age', 'education', 'source'];
+const profile = (s) => s.records.filter((r) => r.kind === 'profile').at(-1)?.data ?? null;
+
 const table2 = [...sessions.entries()].map(([id, s]) => ({
   session: id.slice(0, 8),
   participant: s.participant,
   condition: s.condition ?? '—',
   started: s.first?.slice(0, 16).replace('T', ' '),
+  age: profile(s)?.answers?.age ?? '',
   pre: testCell(s, 'pre'),
   post: testCell(s, 'post'),
   survey: s.records.some((r) => r.kind === 'survey') ? 'yes' : '',
@@ -102,4 +107,21 @@ if (complete.length) {
   }
   console.log('\nPre → post (auto-scored items only, open answers not counted):');
   console.table(out);
+}
+
+// ---- Who took part (one count per session with a profile) -----------------------
+const profiled = [...sessions.values()].filter((s) => profile(s));
+if (profiled.length) {
+  console.log(`\nWho took part (${profiled.length} sessions with a profile; "other" texts in the saved JSON):`);
+  for (const q of PROFILE_IDS) {
+    const counts = {};
+    for (const s of profiled) {
+      const answer = profile(s).answers?.[q] ?? '(none)';
+      const c = s.condition ?? '—';
+      counts[answer] ??= {};
+      counts[answer][c] = (counts[answer][c] ?? 0) + 1;
+    }
+    console.log(`\n${q}:`);
+    console.table(counts);
+  }
 }

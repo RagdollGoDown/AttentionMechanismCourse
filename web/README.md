@@ -32,7 +32,8 @@ prompt and checks for each model; the report lands in `eval/report-<date>.md`.
     COMPARE_MODELS="groq:<id>,openrouter:<id>,gemini:<id>" npm run compare
 
 ## Pre-/post-test and data collection
-Spec: `../docs/tests.md`. The pre-test is step 2 (before the hook); the post-test is the last step.
+Spec: `../docs/tests.md`. The profile questions (`PROFILE` in `content/steps.ts`) come right after consent, then the pre-test (before the hook);
+the post-test is the last step. Record kinds: `profile`, `test`, `survey`, `session`.
 Answers and session logs go to `POST /api/records`, which hands them to the store set in `.env.local`:
 
     COLLECT_STORE=none                       # default: nothing is kept (debug bar shows it in red)
@@ -57,8 +58,9 @@ Two read-only scripts read the Supabase table with the same `.env.local` keys (N
     npm run pull -- --debug      # include ?debug sessions (works for both)
     npm run pull -- --no-save    # print only, write no file (works for both)
 
-`pull` prints record counts per kind × condition, one line per session (condition, pre/post score, survey, log,
-minutes), and the mean pre → post per condition. A session is one participant: records are matched on `session_id`.
+`pull` prints record counts per kind × condition, one line per session (condition, age range, pre/post score, survey, log,
+minutes), the mean pre → post per condition, and who took part: the profile answers (age range, studies, how they
+heard of the study) counted per condition. A session is one participant: records are matched on `session_id`.
 - Scores count auto-scored items only; open answers (`+N by hand`) are scored separately.
 - `min` is the time from the first to the last logged event, so it includes time away from the tab. It is not active time.
 

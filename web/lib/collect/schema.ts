@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
-/** What the browser sends to POST /api/records: one test submission, the reflection survey, or a whole session log. */
+/** What the browser sends to POST /api/records: the profile answers, one test submission, the reflection survey, or a whole session log. */
 export const RecordSchema = z.object({
-  kind: z.enum(['test', 'survey', 'session']),
+  kind: z.enum(['profile', 'test', 'survey', 'session']),
   sessionId: z.string().min(1).max(100),
   participantId: z.string().max(40).nullable(),
-  /** null on the pre-test, which runs before the condition is assigned. */
+  /** null on the profile and the pre-test, which can run before the condition is assigned. */
   condition: z.enum(['ai', 'control']).nullable(),
   /** `?debug` session: kept, but excluded from the study. */
   debug: z.boolean(),
-  /** The test submission, the survey answers, or the session log as exported (header + events). */
+  /** The profile answers, the test submission, the survey answers, or the session log as exported (header + events). */
   data: z.record(z.string(), z.unknown()),
 });
 
