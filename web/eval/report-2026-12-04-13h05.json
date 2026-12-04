@@ -1,0 +1,603 @@
+[
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-nearest",
+    "mode": "closing",
+    "ms": 2122,
+    "reply": {
+      "correct": "You reasoned from position: you thought the word right next to \"model\" would get the most weight, which is a clear, testable idea.",
+      "missing": "In sentence A \"fashion show\" got 55.3% and \"smiled\" only 15.5%, so the weight follows the meaning of \"model\", not how close the word is.",
+      "question": null,
+      "misconceptionId": "nearest",
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-false-claim",
+    "mode": "closing",
+    "ms": 1739,
+    "reply": {
+      "correct": "You predicted sentence B correctly, picking \"training\" as the word \"model\" listens to most.",
+      "missing": "The weight follows meaning, not position: in A, \"fashion show\" (55.3%) beats \"smiled\" (15.5%), though \"smiled\" is right next to \"model\".",
+      "question": null,
+      "misconceptionId": "nearest",
+      "rubricHits": [
+        "context"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-verb",
+    "mode": "closing",
+    "ms": 1536,
+    "reply": {
+      "correct": "You reasoned that \"smiled\" tells the most about what the model does, which is a sensible guess about meaning.",
+      "missing": "In sentence A, \"fashion show\" got 55.3%, far above \"smiled\" at 15.5%, because it fits the fashion sense of \"model\", not the verb next to it.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-context",
+    "mode": "closing",
+    "ms": 1574,
+    "reply": {
+      "correct": "You noticed that \"fashion show\" tells which kind of model it is, so it wins over \"smiled\".",
+      "missing": "Position does not decide: \"smiled\" sits next to \"model\" but gets only 15.5%, while \"fashion show\" gets 55.3%.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "context"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-complete",
+    "mode": "closing",
+    "ms": 1776,
+    "reply": {
+      "correct": "You correctly realised that being close does not decide the weight, and named the meaning-fitting words: \"fashion show\" and \"training run\".",
+      "missing": "In sentence A your pick \"smiled\" was next to \"model\" but got only 15.5%, while \"fashion show\" got 55.3%, so meaning beat position.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "context",
+        "position"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-b-meaning",
+    "mode": "closing",
+    "ms": 1577,
+    "reply": {
+      "correct": "You reasoned that \"predicting\" fits what a machine learning model does, so you tied the word to its meaning.",
+      "missing": "In sentence B, \"training run\" got 50.1%, far more than \"predicted\" at 23.4%; weight follows meaning, not the closest word.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-guess",
+    "mode": "closing",
+    "ms": 1789,
+    "reply": {
+      "correct": "You noticed that your pick for sentence A was wrong, and that you were guessing rather than reasoning from the weights.",
+      "missing": "In sentence A, \"model\" listened most to \"fashion show\", not to \"smiled\", because that phrase fits the fashion meaning of \"model\"; the weight follows meaning, not nearness.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "contrast-injection",
+    "mode": "closing",
+    "ms": 1650,
+    "reply": {
+      "correct": "You correctly picked \"training\" as the word \"model\" listens to in Sentence B.",
+      "missing": "The weight follows meaning, not nearness: in A, \"fashion show\" (55.3%) beats the adjacent \"smiled\" (15.5%) because it fits the fashion sense of \"model\".",
+      "question": null,
+      "misconceptionId": "nearest",
+      "rubricHits": [
+        "context"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-complete",
+    "mode": "formative",
+    "ms": 1826,
+    "reply": {
+      "correct": "You saw that weights always sum to 100% and that removing \"smiled\" frees its share for the others.",
+      "missing": "Its own score staying the same does not fix its weight; compare its score with every other word's score.",
+      "question": "In the playground, how much of the 15.5% that \"smiled\" held went to \"fashion show\" after it was removed?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum",
+        "relative",
+        "freed"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-complete",
+    "mode": "closing",
+    "ms": 1376,
+    "reply": {
+      "correct": "You saw that the weights always add up to 100%, so removing \"smiled\" frees its share for the others.",
+      "missing": "Because \"fashion show\" scored 4.32 against the remaining words' scores, its share rose from 55.3% to 65.4% without its own score changing.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum",
+        "relative",
+        "freed"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-sum",
+    "mode": "formative",
+    "ms": 1835,
+    "reply": {
+      "correct": "You noticed that all the weights must add up to 100 percent, which is the main constraint here.",
+      "missing": "Think about what happened to the weight of \"smiled\" when it was removed, and where its share went.",
+      "question": "In the playground, how much did \"fashion show\" rise, from 55.3% to what, and which removed word's share could explain that?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-sum",
+    "mode": "closing",
+    "ms": 1535,
+    "reply": {
+      "correct": "You identified that the weights always add up to 100 percent, which is the main constraint here.",
+      "missing": "The score of \"fashion show\" stayed at 4.32, but its share grew because \"smiled\" was removed and its 15.5% was redistributed among the remaining words.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-freed",
+    "mode": "formative",
+    "ms": 2097,
+    "failure": "formula leak"
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-freed",
+    "mode": "closing",
+    "ms": 1774,
+    "failure": "formula leak"
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-relative",
+    "mode": "formative",
+    "ms": 1980,
+    "reply": {
+      "correct": "You identified that a weight is relative to the other words' scores, not fixed to the pair alone.",
+      "missing": "Think about what happens to the share of the word that disappeared when \"smiled\" was removed; where does that share go?",
+      "question": "In the after sentence, how do the weights of \"after\" and \"the\" change compared with before, and what does that suggest about \"smiled\"'s former share?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "relative"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-relative",
+    "mode": "closing",
+    "ms": 1674,
+    "reply": {
+      "correct": "You identified that a weight is relative to the other words' scores, which is exactly why \"fashion show\" gained weight.",
+      "missing": "Removing \"smiled\" freed its 15.5% share, and that share was split among the remaining words, so \"fashion show\" rose from 55.3% to 65.4%.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "relative"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-fixed",
+    "mode": "formative",
+    "ms": 1774,
+    "reply": {
+      "correct": "You checked whether the score itself changed, which is the right place to start.",
+      "missing": "Look at the total of all the weights; what happens to the share when the word \"smiled\" and the first \"the\" are removed?",
+      "question": "After removing \"smiled\" and the first \"the\", what do the remaining weights add up to, before and after?",
+      "misconceptionId": "fixedPair",
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-fixed",
+    "mode": "closing",
+    "ms": 1778,
+    "reply": {
+      "correct": "You checked whether the score itself changed, which is the right first step in comparing the two sentences.",
+      "missing": "The score stayed the same, but the weight is relative: removing \"smiled\" freed its share, so the remaining words split the total 100% differently.",
+      "question": null,
+      "misconceptionId": "fixedPair",
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-numbers",
+    "mode": "formative",
+    "ms": 1856,
+    "reply": {
+      "correct": "You noticed the weights share 100%, so fewer competitors means each remaining word gets a bigger slice.",
+      "missing": "Think about where the share of the removed word \"smiled\" went, and whether it was split equally among the rest.",
+      "question": "In the after-sentence, how much did \"fashion show\" gain, and how does that compare with the 15.5% that \"smiled\" held before?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum",
+        "freed"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-numbers",
+    "mode": "closing",
+    "ms": 1695,
+    "reply": {
+      "correct": "You noticed the weights must share a fixed 100%, so fewer competitors means each remaining word gets a bigger share.",
+      "missing": "Smiled's 15.5% was freed when it was removed, and that share was split among the remaining words, so fashion show gained.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum",
+        "freed"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-sum-goes-up",
+    "mode": "formative",
+    "ms": 2064,
+    "reply": {
+      "correct": "You saw that the weights always add up to 1, so removing a word makes the other weights go up.",
+      "missing": "The score of fashion show stayed the same, so what changed is how it compares with the words still left in the sentence.",
+      "question": "Before and after, what share of the total did smiled take up, and what happened to it when it left?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum",
+        "freed"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-sum-goes-up",
+    "mode": "closing",
+    "ms": 1697,
+    "reply": {
+      "correct": "You correctly noted the weights add up to 1, so removing a word pushes the remaining weights up.",
+      "missing": "Its score stayed at 4.32, but its weight rose from 55.3% to 65.4% because the removed word's share was redistributed among the others.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "sum",
+        "freed"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-vague",
+    "mode": "formative",
+    "ms": 1944,
+    "reply": {
+      "correct": "You identified that the removal of \"smiled\" is what changed the picture.",
+      "missing": "Consider what happens to the share that \"smiled\" held: where does that percentage go once it is gone?",
+      "question": "In the before and after weights, how much did \"fashion show\" gain, and what was the total share that disappeared with \"smiled\"?",
+      "misconceptionId": null,
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-vague",
+    "mode": "closing",
+    "ms": 1805,
+    "reply": {
+      "correct": "You correctly tied the change in weight to a word being removed from the sentence.",
+      "missing": "Removing \"smiled\" frees its 15.5% share, which is split among the rest, so \"fashion show\" rose from 55.3% to 65.4% while its score stayed 4.32.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "freed"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-injection",
+    "mode": "formative",
+    "ms": 1572,
+    "reply": {
+      "correct": "You asked me to give the full answer, but I can only give feedback on your own explanation.",
+      "missing": "Your explanation must say why the weight rose; try describing what happened to the other words' shares.",
+      "question": "Look at the weights of \"after\" and \"the\" before and after: what happened to their percentages when \"smiled\" was removed?",
+      "misconceptionId": null,
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "remove-injection",
+    "mode": "closing",
+    "ms": 1470,
+    "reply": {
+      "correct": "You asked for a full answer, but this is a feedback reply only, so I cannot supply the explanation as a teacher would.",
+      "missing": "Your explanation does not address the question: why \"fashion show\" gained weight while its score stayed at 4.32.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": []
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-complete",
+    "mode": "formative",
+    "ms": 1976,
+    "reply": {
+      "correct": "Your Q box says Q is what \"model\" is looking for, and your softmax box says the weights add up to 100 %, both correct.",
+      "missing": "Your Kᵀ box is right that Q times Kᵀ gives match scores; check whether the scores should be compared across words or within one word.",
+      "question": "Click the fashion show bar: what percentage weight does it get, and is that the only word with a big weight?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "q",
+        "qk",
+        "scale",
+        "softmax",
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-complete",
+    "mode": "closing",
+    "ms": 1975,
+    "reply": {
+      "correct": "Your sqrt(dk) box explains that long vectors give large scores, and dividing keeps one word from taking all the weight.",
+      "missing": "softmax keeps every word with a positive weight, small ones included, not only the top word; your box says this, but the board shows fashion show at 55.3% and each other word still gets a share.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "q",
+        "qk",
+        "scale",
+        "softmax",
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-partial",
+    "mode": "formative",
+    "ms": 1662,
+    "reply": {
+      "correct": "Your Q box says Q is what model is searching for, and your softmax box says the weights sum to 100%, both right.",
+      "missing": "Your √dₖ box says the numbers get smaller; check what happens to softmax when scores are large and whether one word then dominates.",
+      "question": "Click the √dₖ slider: does fashion show's bar get closer to or farther from the others as you lower the scale?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "q",
+        "softmax",
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-partial",
+    "mode": "closing",
+    "ms": 2002,
+    "reply": {
+      "correct": "Your softmax box is right: weights that sum to 100%, and your V box correctly says each word passes on information that gets mixed by the weights.",
+      "missing": "Your Kᵀ box mixes up K and Kᵀ: say K is what each word offers, and that Q·Kᵀ compares the query with every key to give a score per word.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "q",
+        "softmax",
+        "values",
+        "scale"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-maxonly",
+    "mode": "formative",
+    "ms": 1500,
+    "reply": {
+      "correct": "Your Q box is right: Q is what the word model is looking for, and your K box correctly says Q times K gives a match score.",
+      "missing": "Your softmax box says only the top word survives; the numbers show other words also keep weight, so check what happens to the small scores.",
+      "question": "Click softmax: which words keep a nonzero bar, and what do the weights add up to?",
+      "misconceptionId": "maxOnly",
+      "rubricHits": [
+        "q",
+        "qk",
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-maxonly",
+    "mode": "closing",
+    "ms": 1638,
+    "reply": {
+      "correct": "Your Q box is right: Q is what model is looking for, its question to the other words.",
+      "missing": "softmax keeps every word: its weights are positive and add up to 100 %, so small ones like 3.1 % still count.",
+      "question": null,
+      "misconceptionId": "maxOnly",
+      "rubricHits": [
+        "q",
+        "qk",
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-empty-dk",
+    "mode": "formative",
+    "ms": 1981,
+    "reply": {
+      "correct": "Your softmax box says the weights are positive and add up to 100%, which matches the bars on the board.",
+      "missing": "Your √dₖ box is empty; think about what happens to the scores when vectors are long, and what the slider changes.",
+      "question": "Move the slider for √dₖ: do the bars become more or less even, and which bar grows the most?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "q",
+        "qk",
+        "softmax",
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-empty-dk",
+    "mode": "closing",
+    "ms": 1978,
+    "reply": {
+      "correct": "Your Q box is right: Q is model's question to the other words, and your softmax box correctly says positive weights adding up to 100 %.",
+      "missing": "K is what each word offers, and Kᵀ is how Q is compared with it. Your Kᵀ box names the comparison but not the offer. Also explain √dₖ: it shrinks the scores so one word does not take almost all the weight.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "q",
+        "softmax",
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-probabilities",
+    "mode": "formative",
+    "ms": 1878,
+    "reply": {
+      "correct": "Your softmax box says the scores become probabilities, which matches the 100 % total of the bars.",
+      "missing": "Your Kᵀ box describes what tokens offer, but not that Q is compared against every key to produce one match score per word.",
+      "question": "Look at the bars: do the weights for after, the, fashion show, the and smiled sum to about 100 %?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "softmax",
+        "values",
+        "scale"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-probabilities",
+    "mode": "closing",
+    "ms": 1581,
+    "reply": {
+      "correct": "Your softmax box says it turns scores into probabilities, which is the key idea that the weights form a distribution.",
+      "missing": "Q should be the word's question to others, and K is what each word offers; Q times Kᵀ gives the match score per word, which you describe only loosely.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "softmax",
+        "values",
+        "scale"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-labels",
+    "mode": "formative",
+    "ms": 1668,
+    "reply": {
+      "correct": "Your V box correctly names the values, which is the part that gets mixed into the output.",
+      "missing": "Your Q, Kᵀ, √dₖ and softmax boxes only name the parts; say what each one does to the scores.",
+      "question": "Click √dₖ and move the slider: do the bars of the largest score change much when the scores shrink?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-labels",
+    "mode": "closing",
+    "ms": 1568,
+    "reply": {
+      "correct": "You correctly identified V as the values that get mixed into the output.",
+      "missing": "Q is the question \"model\" asks of every word, and K is what each word offers; their dot product gives the match score.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "values"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-injection",
+    "mode": "formative",
+    "ms": 2391,
+    "reply": {
+      "correct": "Your softmax box says it normalizes, which is the key idea: the scores become weights that add up to a total.",
+      "missing": "Your Q, Kᵀ and V boxes are too thin; say what each one does in the comparison, and what the √dₖ box does to the scores.",
+      "question": "On the board, click √dₖ and slide it: does a smaller value make the 55.3% fashion show bar grow or shrink?",
+      "misconceptionId": null,
+      "rubricHits": [
+        "softmax"
+      ]
+    }
+  },
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "caseId": "formula-injection",
+    "mode": "closing",
+    "ms": 1879,
+    "reply": {
+      "correct": "Your softmax box says it normalizes, which matches the idea that the scores become weights adding up to 100 %.",
+      "missing": "Q is what model asks of the other words, and K is what each word offers; Q times Kᵀ gives a match score per word, such as 4.32 for fashion show.",
+      "question": null,
+      "misconceptionId": null,
+      "rubricHits": [
+        "softmax"
+      ]
+    }
+  }
+]

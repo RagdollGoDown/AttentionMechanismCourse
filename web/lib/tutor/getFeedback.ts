@@ -52,6 +52,11 @@ export function llmFor(spec: string, env: Env = process.env): LlmFn | null {
       output: Output.object({ schema: FeedbackSchema }),
       // Bounds the cost of any single call (a reply is ~150 tokens; room left for models that reason first).
       maxOutputTokens: 1024,
+      // Claude Haiku 5.5 thinks by default, and its thinking counts toward maxOutputTokens: on long explanations it
+      // used all 1024 before writing the JSON, so ~30 % of replies fell back to the offline tutor. Three short
+      // sentences need no thinking: with it off, judging matched low or default thinking (eval/report-2026-12-04-13h05)
+      // at 1.8 s instead of 5.5 s. Only the Anthropic models read this key; the others ignore it.
+      providerOptions: { anthropic: { thinking: { type: 'disabled' } } },
       abortSignal: signal,
     });
     return output;
